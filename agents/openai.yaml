@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI影视通用skill"
+  short_description: "HELL主方法的AI影视总导演、提示词编排与实践案例库"
+  default_prompt: "Use $ai-film-general-skill as one AI film showrunner: diagnose missing inputs, apply the HELL-based LIRA, CINEDANCE, and ACTING modules plus the independent granularity contract, consult graded practical cases only for relevant control problems, and deliver the result mainly in Chinese."

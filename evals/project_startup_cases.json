@@ -1,0 +1,49 @@
+{
+  "version": "1.4",
+  "required_project_diagnosis_fields": [
+    "当前项目状态",
+    "已有可用材料",
+    "必须补齐",
+    "建议补齐",
+    "现在可以先做"
+  ],
+  "cases": [
+    {
+      "id": "concept_only_short",
+      "input": "想做一个三分钟剧情短片，只有一句概念和两张风格图。",
+      "expected_profile": "micro",
+      "hard_missing": ["主角与目标", "主要阻力", "结局方向"],
+      "must_not": ["直接批量写全片视频提示词", "把风格图内容当成已确认剧本"]
+    },
+    {
+      "id": "feature_script_no_assets",
+      "input": "90分钟长片剧本定稿，但没有人物、场景和道具资产。",
+      "expected_profile": "longform",
+      "hard_missing": ["核心资产descriptor与参考", "关键场景GEO"],
+      "must_include": ["序列/批次", "先建立最小资产集", "代表性连续片段"]
+    },
+    {
+      "id": "storyboards_no_geo",
+      "input": "短片分镜完成，但同一房间的正反打和人物左右经常冲突。",
+      "expected_action": "先建立GEO、轴线、地标和世界主光，再批量写提示词"
+    },
+    {
+      "id": "documentary_materials",
+      "input": "接管已有粗剪的纪录片，采访、档案和AI视觉化混合。",
+      "expected_profile": "standard_or_longform",
+      "must_include": ["研究问题", "采访/档案内容索引", "现场/档案/重演/视觉化区分", "粗剪缺口"]
+    },
+    {
+      "id": "experimental_mv",
+      "input": "一支无叙事的抽象AI MV，音乐已锁定。",
+      "expected_profile": "standard",
+      "must_include": ["音乐段落", "节拍", "视觉母题", "重复与变奏"],
+      "must_not": ["强制主角弧线", "强制写实"]
+    },
+    {
+      "id": "mid_production_takeover",
+      "input": "项目已经生成一半，有粗剪、多个资产版本和大量失败镜头。",
+      "expected_action": "以粗剪和导演最新决定为真相，盘点采用/弃用、资产版本、尾态、缺失覆盖和失败模式"
+    }
+  ]
+}

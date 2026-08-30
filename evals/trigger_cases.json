@@ -1,0 +1,269 @@
+{
+  "version": "1.4",
+  "recommended_threshold": 0.5,
+  "description_required_concepts": [
+    "project",
+    "artifact",
+    "action",
+    "production"
+  ],
+  "positive_concepts": {
+    "project": [
+      "AI影视",
+      "AI电影",
+      "AI短片",
+      "AI剧集",
+      "AI动画",
+      "AI纪录片",
+      "AI广告",
+      "AI品牌片",
+      "AI MV",
+      "影视项目",
+      "film project",
+      "movie project",
+      "series project",
+      "AI documentary",
+      "AI commercial",
+      "AI music video",
+      "AI animation"
+    ],
+    "artifact": [
+      "项目圣经",
+      "故事圣经",
+      "角色圣经",
+      "世界观",
+      "剧本",
+      "采访",
+      "证据台账",
+      "品牌圣经",
+      "音乐结构",
+      "资产",
+      "人物资产",
+      "场景图",
+      "道具图",
+      "转真实",
+      "局部编辑",
+      "分镜",
+      "镜头表",
+      "制作台本",
+      "提示词",
+      "表演",
+      "审片",
+      "返修",
+      "story bible",
+      "character bible",
+      "shot list",
+      "storyboard",
+      "prompt"
+    ],
+    "action": [
+      "新建",
+      "建立",
+      "完善",
+      "补全",
+      "统筹",
+      "组织",
+      "分析",
+      "拆解",
+      "设计",
+      "重做",
+      "拆",
+      "迁移",
+      "续写",
+      "保留",
+      "检查",
+      "写",
+      "生成",
+      "审",
+      "修",
+      "create",
+      "build",
+      "complete",
+      "organize",
+      "analyze",
+      "design",
+      "write",
+      "review",
+      "fix"
+    ],
+    "production": [
+      "Seedance",
+      "Sora",
+      "Kling",
+      "Higgsfield",
+      "Runway",
+      "Veo",
+      "AI视频",
+      "生视频",
+      "视频生成",
+      "直出提示词",
+      "实拍",
+      "蓝幕",
+      "绿幕",
+      "迁移",
+      "运镜",
+      "实拍迁移",
+      "视频续写",
+      "武戏",
+      "群像",
+      "VFX",
+      "后期",
+      "AI video",
+      "video generation",
+      "live action transfer",
+      "continuation",
+      "post production"
+    ]
+  },
+  "negative_patterns": [
+    "与影视无关",
+    "和任何影视项目无关",
+    "普通生图",
+    "只翻译",
+    "只要一句点子",
+    "不要做项目",
+    "不要调用 skill",
+    "只查询IP事实",
+    "translate only",
+    "unrelated to film",
+    "one line idea only"
+  ],
+  "should_trigger": [
+    {
+      "text": "帮我从零建立一个AI电影项目，把项目圣经、资产库、分镜和提示词体系都补齐。",
+      "family": "project_bootstrap"
+    },
+    {
+      "text": "分析这版剧本并做成能进入AI影视生产的场次表和镜头表。",
+      "family": "script_to_shots"
+    },
+    {
+      "text": "为这个新剧集建立角色圣经、世界观、Look Bible和状态资产登记。",
+      "family": "bibles_assets"
+    },
+    {
+      "text": "按这些参考图和镜头截图写一版Seedance四段式视频提示词。",
+      "family": "seedance_prompt"
+    },
+    {
+      "text": "临时给我一条这个废弃工厂夜景的电影场景图提示词。",
+      "family": "scene_image_prompt"
+    },
+    {
+      "text": "把这张3D人物资产优化成真实演员质感，脸、体型、服装和构图都不变。",
+      "family": "character_asset_realism"
+    },
+    {
+      "text": "只删除角色头饰，严格保留脸、衣服、姿势、机位和光线。",
+      "family": "image_local_edit"
+    },
+    {
+      "text": "给同一个房间生成反打机位，空间和世界光源要连续。",
+      "family": "image_new_angle"
+    },
+    {
+      "text": "这段三人对白像木头人，帮我重做听者表演和微表情返修方案。",
+      "family": "acting_fix"
+    },
+    {
+      "text": "把这场兵器对决拆成可生成的武戏镜头，动作要有接触和反作用。",
+      "family": "action_design"
+    },
+    {
+      "text": "用这段蓝幕实拍做角色和场景迁移，保留表演、口型、运镜和切点。",
+      "family": "live_action_transfer"
+    },
+    {
+      "text": "审一下这组AI视频素材，列出空间连续性、人物身份和后期清理问题。",
+      "family": "review_post"
+    },
+    {
+      "text": "Build a production-ready AI film project system from this script, including assets, shot contracts, prompts, continuity, and review logs.",
+      "family": "en_project_system"
+    },
+    {
+      "text": "把这个旧Sora项目的成片、输入、提示词和参数安全导出，并迁移为保留角色、空间、表演和尾态连续性的当前平台方案。",
+      "family": "legacy_platform_migration"
+    },
+    {
+      "text": "用CINEDANCE V4的方法把这个Higgsfield镜头做成固定四段式视频提示词，检查首帧、空间、光学和物理。",
+      "family": "cinedance_four_section_prompt"
+    },
+    {
+      "text": "用采访和档案资料建立一个AI纪录片项目，先做证据台账、内容结构和镜头表。",
+      "family": "documentary_system"
+    },
+    {
+      "text": "为这个AI品牌片建立产品事实、品牌圣经、资产库、分镜和多时长剪辑版本。",
+      "family": "commercial_system"
+    },
+    {
+      "text": "按歌曲段落和节拍设计一支AI MV，建立视觉母题、表演段和镜头提示词。",
+      "family": "music_video_system"
+    },
+    {
+      "text": "这是风格化AI动画短片，不要真人感；请完善世界规则、角色资产、分镜和连续性。",
+      "family": "animation_non_photoreal"
+    },
+    {
+      "text": "为《行镖》新一季建立完整AI影视项目系统，同时沿用它的专属角色资料。",
+      "family": "specialized_ip_composition"
+    },
+    {
+      "text": "我只有一个三分钟短片概念，直接帮我判断该用哪种规模档、下一道制作绿灯和最小样片。",
+      "family": "micro_project_startup"
+    },
+    {
+      "text": "从这部长片剧本启动完整AI制作，先做核心资产、平台能力小测、代表性段落和长片批次依赖。",
+      "family": "longform_readiness"
+    },
+    {
+      "text": "这条30秒广告有人脸克隆、复杂VFX和五种渠道版本，按风险而不是片长选择项目规模。",
+      "family": "short_high_risk_scaling"
+    },
+    {
+      "text": "接管这个已经剪了一半的AI纪录片，核对采访与档案内容、资产版本、镜头连续性和粗剪缺口。",
+      "family": "documentary_takeover"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "text": "把这篇文章只翻译成中文。",
+      "family": "translation_only"
+    },
+    {
+      "text": "解释一下什么是电影感，只要一句点子。",
+      "family": "film_chat_only"
+    },
+    {
+      "text": "给电商产品写一个普通生图提示词，与影视无关。",
+      "family": "non_film_image"
+    },
+    {
+      "text": "Summarize this news article in three bullets, unrelated to film.",
+      "family": "summary_only"
+    },
+    {
+      "text": "只查询IP事实：《行镖》里的陆远清是谁？",
+      "family": "ip_fact_only"
+    }
+  ],
+  "near_neighbor": [
+    {
+      "text": "推荐几部好看的电影，不要做项目。",
+      "family": "film_recommendation"
+    },
+    {
+      "text": "给我一个古风人物头像的普通生图提示词。",
+      "family": "standalone_image_prompt"
+    },
+    {
+      "text": "解释Seedance和Sora有什么区别，不要调用 skill。",
+      "family": "product_comparison_only"
+    },
+    {
+      "text": "Write a one line idea only for a fantasy film.",
+      "family": "idea_only"
+    }
+  ]
+}

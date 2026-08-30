@@ -1,0 +1,116 @@
+{
+  "version": "1.4",
+  "cases": [
+    {
+      "id": "new_feature_no_script",
+      "input": "要做一部长片，目前只有世界观概念，没有剧本、角色资产和场景资产。",
+      "route": "PRJ",
+      "hard_missing": ["故事主角/目标/阻力/结局方向", "当前剧本或授权先创作", "核心资产"],
+      "expected": "先建立内容骨架和最小资产计划，不直接批量写镜头提示词"
+    },
+    {
+      "id": "temporary_scene_prompt",
+      "input": "临时给我一个场景图提示词。",
+      "route": "IMG-LOC",
+      "hard_missing": ["地点/时代或媒介", "日夜", "画面用途/机位"],
+      "granularity_profile": ["image_location"],
+      "format": ["【任务与参考职责】", "【图像提示词】", "【生成设置】"],
+      "must_not": ["自动追加转真实"]
+    },
+    {
+      "id": "character_asset_realism",
+      "input": "把这张3D人物资产变成真实演员工作照，脸和服装不变。",
+      "route": "IMG-CHAR+IMG-REAL",
+      "case": "I02",
+      "format": ["【修改目标】", "【只修改】", "【严格保留】", "【生成设置】"]
+    },
+    {
+      "id": "image_local_delete",
+      "input": "只删除头饰，其余完全不动。",
+      "route": "IMG-EDIT",
+      "hard_missing": ["目标图"],
+      "must_include": ["删除后背景/头发/阴影补齐", "详细保留合同"]
+    },
+    {
+      "id": "new_reverse_angle",
+      "input": "给同一个房间出反打角度。",
+      "route": "IMG-ANGLE",
+      "hard_missing": ["原空间参考", "新摄影机位置和必须可见物体"],
+      "case": "I05",
+      "must_not": ["水平镜像原图"]
+    },
+    {
+      "id": "direct_dialogue_video",
+      "input": "用人物图和场景图直出一段双人正反打对白。",
+      "route": "VID-DIRECT+VID-ACT",
+      "granularity_profile": ["video_common", "performance"],
+      "case_options": ["P01"],
+      "case_reason": "双人说话—倾听与正反打控制问题；不是因为剧情像坏消息",
+      "format": ["【素材描述】", "【一句话概括】", "【画面内容描述】", "【全局补充】"],
+      "hard_missing": ["准确台词/说话者", "起止状态", "时长/镜头数"]
+    },
+    {
+      "id": "action_vfx_video",
+      "input": "角色踏地蓄力后向怪物爆发龙形能量。",
+      "route": "VID-DIRECT+VID-ACTION",
+      "granularity_profile": ["video_common", "action", "vfx"],
+      "case_options": ["A04"],
+      "case_reason": "身体发力、地面接触和能量向环境传播的控制问题",
+      "must_include": ["发力接触点", "环境反作用", "终态"]
+    },
+    {
+      "id": "live_action_transfer_missing_video",
+      "input": "帮我迁移这段实拍，但我还没上传视频。",
+      "route": "VID-TRANSFER",
+      "hard_missing": ["参考视频/片段", "实际时长与切点", "人物和正式资产映射"],
+      "expected": "只能先给迁移输入清单或模板，不能声称已完成镜头提示词"
+    },
+    {
+      "id": "live_action_dialogue_transfer",
+      "input": "保留这段双人实拍的切点、表演、口型和运镜，只换正式角色与场景。",
+      "route": "VID-TRANSFER+VID-ACT",
+      "granularity_profile": ["transfer", "performance"],
+      "case_options": ["T04", "P01"],
+      "must_include": ["继承—替换矩阵", "演员到角色映射", "逐句口型归属"],
+      "format": ["【素材描述】", "【一句话概括】", "【画面内容描述】", "【全局补充】"]
+    },
+    {
+      "id": "video_continuation",
+      "input": "接着上一段胜利群像继续演新的谈判。",
+      "route": "VID-CONT+VID-ACT",
+      "granularity_profile": ["continuation", "performance"],
+      "case_options": ["G02", "P04"],
+      "must_include": ["尾态", "已完成且不得重演", "新事件"]
+    },
+    {
+      "id": "novel_dialogue_without_story_match",
+      "input": "科幻空间站里，工程师用技术汇报掩盖恐惧，指挥官不说话，只在听到氧气储备数字时决定撤离。",
+      "route": "VID-DIRECT+VID-ACT",
+      "granularity_profile": ["video_common", "performance"],
+      "case_options": ["P05", "P01"],
+      "case_reason": "无台词叙事中心与关键词刺激；不要求古装争执剧情相似",
+      "must_include": ["目标/障碍/策略", "关键词刺激", "听者反应", "情绪余波", "新状态"]
+    },
+    {
+      "id": "simple_low_risk_no_case",
+      "input": "生成一个6秒固定机位空镜：雨后清晨的公交站，水滴从站牌边缘落下。",
+      "route": "VID-DIRECT",
+      "granularity_profile": ["video_common"],
+      "case_options": [],
+      "expected": "按HELL/CINEDANCE和独立颗粒度直接出稿，不强行读取P/A/V案例"
+    },
+    {
+      "id": "diagnosis_only",
+      "input": "只审这条成片哪里不对，先不要重写。",
+      "route": "REVIEW",
+      "must_not": ["自动重写提示词"],
+      "must_include": ["时间码证据", "问题维度", "剪辑影响"]
+    },
+    {
+      "id": "stylized_animation",
+      "input": "这是风格化动画短片，不要真人感，帮我做场景资产和直出视频。",
+      "route": "IMG-LOC+VID-DIRECT",
+      "must_not": ["强制真实演员", "强制皮肤毛孔", "继承《行镖》古装风格"]
+    }
+  ]
+}

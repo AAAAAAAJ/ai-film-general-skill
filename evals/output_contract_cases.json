@@ -1,0 +1,57 @@
+{
+  "version": "1.4",
+  "video_required_headings_in_order": [
+    "【素材描述】",
+    "【一句话概括】",
+    "【画面内容描述】",
+    "【全局补充】"
+  ],
+  "default_body_language": "中文",
+  "video_cases": [
+    {
+      "task": "从零直出视频",
+      "must_use_fixed_headings": true,
+      "must_apply_granularity_profile": true,
+      "case_required_only_when_control_problem_matches": true
+    },
+    {
+      "task": "实拍/蓝绿幕迁移",
+      "must_use_fixed_headings": true,
+      "must_include": ["参考视频职责", "人物映射", "继承与替换边界"]
+    },
+    {
+      "task": "视频续写",
+      "must_use_fixed_headings": true,
+      "must_include": ["尾态", "已完成且不得重演"]
+    },
+    {
+      "task": "视频定点返修或覆盖补镜",
+      "must_use_fixed_headings": true,
+      "must_include": ["只修改", "保持项"]
+    },
+    {
+      "platform": "Higgsfield/CINEDANCE",
+      "must_use_fixed_headings": true,
+      "forbidden_top_level_blocks": [
+        "SCENE CONTEXT",
+        "ACTIVE REFERENCES",
+        "LOCATION MAP",
+        "FIRST FRAME AND SPATIAL BLOCKING",
+        "OPTICS"
+      ]
+    }
+  ],
+  "image_cases": [
+    {
+      "task": "从零生成/人物/场景/道具资产",
+      "must_not_use_video_headings": true,
+      "headings": ["【任务与参考职责】", "【图像提示词】", "【生成设置】"]
+    },
+    {
+      "task": "图像编辑/转真实/新机位",
+      "must_not_use_video_headings": true,
+      "headings": ["【修改目标】", "【只修改】", "【严格保留】", "【生成设置】"],
+      "photorealism_is_optional": true
+    }
+  ]
+}
